@@ -480,3 +480,5 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+src/EmployeeApp.Api/employee.db-wal
+src/EmployeeApp.Api/employee.db-shm

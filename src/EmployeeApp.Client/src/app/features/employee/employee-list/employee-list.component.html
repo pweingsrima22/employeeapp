@@ -1,7 +1,7 @@
 <div class="employee-list">
 
   <div class="toolbar flex justify-end my-5">
-     <button matButton="filled" (click)="openAddDialog()">Add</button>
+     <button mat-raised-button color="primary" (click)="openAddDialog()">Add</button>
   </div>
 
   <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
@@ -35,7 +35,7 @@
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef>Action</th>
       <td mat-cell *matCellDef="let e">
-        <button matButton="filled" (click)="openDetailDialog(e)">View</button>
+        <button mat-raised-button color="primary" (click)="openDetailDialog(e)">View</button>
       </td>
     </ng-container>
 
