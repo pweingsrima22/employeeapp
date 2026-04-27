@@ -1,0 +1,25 @@
+@HostAddress = http://localhost:5000/api/v1
+
+### Get All Employees
+GET {{HostAddress}}/employees?page=1&pageSize=10
+Accept: application/json
+
+###
+
+### Get Employee By Id
+GET {{HostAddress}}/employees/1
+Accept: application/json
+
+###
+
+### Create Employee
+POST {{HostAddress}}/employees
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "Lebron",
+  "lastName": "James",
+  "address": "Bangkok",
+  "birthDate": "2001-01-01T00:00:00"
+}

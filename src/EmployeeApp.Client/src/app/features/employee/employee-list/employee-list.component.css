@@ -1,0 +1,25 @@
+.employee-list .mat-mdc-header-row {
+  background-color: #4d78c9;
+  color: #fff;
+}
+
+th.mat-mdc-header-cell,
+td.mat-mdc-cell {
+  border: 1px solid #575757;
+  text-align: center;
+}
+
+tr.mat-mdc-row {
+  border: 1px solid #575757;
+}
+
+
+.snackbar-success {
+  background-color: #4caf50 !important;
+  color: #fff !important;;
+}
+
+.snackbar-error {
+  background-color: #f44336 !important;; 
+  color: #fff !important;;
+}

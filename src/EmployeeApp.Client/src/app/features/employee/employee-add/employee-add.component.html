@@ -1,0 +1,68 @@
+<h2 mat-dialog-title>เพิ่มพนักงานใหม่</h2>
+<mat-dialog-content class="mat-typography">
+  <form [formGroup]="form" mat-dialog-content class="employee-add-form space-y-4">
+    <div class="grid grid-cols-12 gap-4">
+      <div class="col-span-6">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>ชื่อ</mat-label>
+          <input matInput formControlName="firstName" required />
+          @if (form.get('firstName')?.hasError('required')) {
+            <mat-error> กรุณากรอกชื่อ </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-span-6">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>นามสกุล</mat-label>
+          <input matInput formControlName="lastName" required />
+          @if (form.get('lastName')?.hasError('required')) {
+            <mat-error> กรุณากรอกนามสกุล </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12">
+      <div class="col-span-12">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>วันเกิด</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            [max]="maxDate"
+            formControlName="birthDate"
+            required
+            readonly
+          />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker panelClass="my-datepicker-class"></mat-datepicker>
+          @if (form.get('birthDate')?.hasError('required')) {
+            <mat-error> กรุณาระบุวันเกิด </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12">
+      <div class="col-span-12">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>ที่อยู่</mat-label>
+          <textarea matInput formControlName="address" rows="3" required></textarea>
+          @if (form.get('address')?.hasError('required')) {
+            <mat-error> กรุณากรอกที่อยู่ </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+
+  <button mat-flat-button class="btn-blue cursor-pointer" (click)="save()" [disabled]="form.invalid || isLoading">
+      <ng-container>
+        @if (!isLoading) { บันทึก } @else { <mat-spinner diameter="20"></mat-spinner> }
+      </ng-container>
+  </button>
+
+  <button mat-flat-button class="btn-red cursor-pointer" (click)="close()">ปิด</button>
+</mat-dialog-actions>
