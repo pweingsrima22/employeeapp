@@ -1,6 +1,6 @@
 # EmployeeApp
 
-A full-stack employee management application built with .NET 10.0 API and Angular 21 client using Clean Architecture.
+A full-stack employee management application built with .NET 10.0 API,  Angular 21 client and SQLite using Clean Architecture.
 
 ## Architecture
 
@@ -22,7 +22,7 @@ The application follows Clean Architecture principles with the following layers:
 
 1. Clone the repository:
    ```
-   git clone <repository-url>
+   git clone https://github.com/pweingsrima22/employeeapp
    cd EmployeeApp
    ```
 
